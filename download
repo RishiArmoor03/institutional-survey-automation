@@ -1,0 +1,6 @@
+*.pbix
+*.csv
+*.xlsx
+.env
+*.key
+*.pem

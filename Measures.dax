@@ -1,0 +1,17 @@
+// Implemented version-aware measure. Add each measure separately in Power BI.
+Avg Campus Belonging =
+CALCULATE(
+    AVERAGE('Student Engagement Survey Responses'[belonging_score_numeric]),
+    KEEPFILTERS('Student Engagement Survey Responses'[Survey_Version] IN {"2", "2.0"})
+)
+
+// Reference formulas for core report KPIs. Count responses, not unique people.
+Total Responses = DISTINCTCOUNT('Student Engagement Survey Responses'[Response ID])
+
+Avg Academic Satisfaction = AVERAGE('Student Engagement Survey Responses'[academic_satisfaction_score])
+
+Avg Services Satisfaction = AVERAGE('Student Engagement Survey Responses'[services_satisfaction_score])
+
+// Optional monitoring measure; not yet configured in the live report.
+Outlier Responses =
+COALESCE(CALCULATE([Total Responses], 'Student Engagement Survey Responses'[events_outlier_flag] = "Outlier"), 0)
